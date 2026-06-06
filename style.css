@@ -1,0 +1,116 @@
+:root{
+  --purple:#6c1eff;
+  --bg:#f4f6f8;
+  --card:#ffffff;
+  --muted:#6b6b6b;
+  --radius:12px;
+  --glass: rgba(255,255,255,0.6);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{font-family:Inter,Arial,sans-serif;margin:0;background:var(--bg);color:#111;line-height:1.45;transition:background .3s;}
+.container{max-width:1100px;margin:0 auto;padding:0 1rem}
+.site-header{background:var(--card);box-shadow:0 4px 18px rgba(0,0,0,0.06);position:sticky;top:0;z-index:50;backdrop-filter: blur(4px)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;padding:0.75rem 0}
+.brand{color:var(--purple);font-weight:700;font-size:1.1rem;display:flex;align-items:center;gap:0.5rem}
+.brand-mark{background:linear-gradient(90deg,var(--purple),#8b54ff);color:white;padding:6px 8px;border-radius:8px;font-weight:700}
+.nav a{margin:0 0.6rem;color:#333;text-decoration:none;padding:0.3rem 0.5rem;border-radius:8px}
+.nav a:hover{background:rgba(108,30,255,0.06)}
+.actions{display:flex;gap:0.5rem;align-items:center}
+.btn{background:var(--purple);color:#fff;border:none;padding:0.5rem 0.8rem;border-radius:8px;cursor:pointer;transition:transform .12s,box-shadow .12s}
+.btn.small{padding:0.35rem 0.5rem;font-size:0.85rem}
+.btn.outline{background:transparent;border:1px solid rgba(0,0,0,0.08);color:inherit}
+.btn.primary{background:linear-gradient(90deg,var(--purple),#8b54ff)}
+.btn:active{transform:translateY(1px)}
+.content{padding:1.5rem 0}
+.card{background:var(--card);padding:1rem;border-radius:var(--radius);box-shadow:0 6px 18px rgba(18,18,18,0.04);margin-bottom:1rem;transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(18,18,18,0.06)}
+.hero{display:flex;align-items:center;gap:2rem;padding:2rem}
+.hero .muted{color:var(--muted)}
+.hero-ctas{display:flex;gap:0.6rem;margin-top:0.8rem}
+.illustration{width:320px;max-width:40vw;border-radius:14px;box-shadow:0 10px 30px rgba(102,51,255,0.08);transform:translateY(0);transition:transform .6s cubic-bezier(.2,.9,.2,1)}
+.hero-right{display:flex;justify-content:center;align-items:center}
+
+/* layout */
+.app-grid{display:grid;grid-template-columns:300px 1fr;gap:1.25rem;align-items:start}
+.sidebar .small{padding:0.75rem}
+.compact-list{list-style:none;padding:0;margin:0}
+.compact-list li{padding:0.35rem 0;border-bottom:1px dashed rgba(0,0,0,0.06)}
+.overview.grid-card{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1rem}
+.stat .big{font-size:1.25rem;font-weight:700;margin-top:0.3rem}
+.panel .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.5rem}
+.controls{display:flex;gap:0.5rem;align-items:center}
+.tx-table-wrap{max-height:320px;overflow:auto;border-radius:8px}
+.tx-table{width:100%;border-collapse:collapse}
+.tx-table th, .tx-table td{padding:0.6rem 0.5rem;text-align:left;border-bottom:1px solid rgba(0,0,0,0.04)}
+.tx-table th.right, .tx-table td.right{text-align:right}
+.cards-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.charts-card canvas{width:100%!important;height:240px!important}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.5rem}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,0.36);display:none;align-items:center;justify-content:center;padding:1rem;animation:fadeIn .18s}
+.modal-panel{width:100%;max-width:620px;padding:1.25rem;position:relative;transition:transform .18s,opacity .18s}
+.modal-close{position:absolute;right:12px;top:8px;background:transparent;border:none;font-size:1.6rem;cursor:pointer}
+.modal-actions{display:flex;gap:0.5rem;justify-content:flex-end;margin-top:0.5rem}
+.site-footer{padding:1rem 0;text-align:center;color:var(--muted);margin-top:1rem}
+
+/* subtle animations */
+@keyframes float {
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+  100%{transform:translateY(0)}
+}
+.illustration:hover{transform:translateY(-10px) scale(1.02)}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+/* about & contact */
+.about-card ul{margin-left:1rem}
+.contact-card .form-grid{grid-template-columns:1fr}
+.contact-card input, .contact-card textarea{width:100%;padding:0.6rem;border-radius:8px;border:1px solid rgba(0,0,0,0.06)}
+
+/* responsive */
+@media(max-width:980px){
+  .app-grid{grid-template-columns:1fr;gap:1rem}
+  .overview.grid-card{grid-template-columns:repeat(2,1fr)}
+  .form-grid{grid-template-columns:1fr 1fr}
+  .cards-row{grid-template-columns:1fr}
+  .hero{flex-direction:column;align-items:flex-start}
+  .illustration{width:80%}
+}
+
+/* dark mode tweaks */
+.dark{background:#071018;color:#e6f0ff}
+.dark .site-header{background:#071722}
+.dark .card{background:#071722;box-shadow:0 6px 20px rgba(0,0,0,0.6)}
+.dark .nav a{color:#dbeafe}
+.dark .tx-table th, .dark .tx-table td{border-bottom:1px solid rgba(255,255,255,0.03)}
+.dark .btn.outline{border-color:rgba(255,255,255,0.06)}
+.dark .muted{color:#9fb3d6}
+
+
+
+/* About & Contact updated styles */
+.about-updated .about-inner{display:flex;gap:1.5rem;align-items:center}
+.about-updated .about-text{flex:1}
+.about-updated .about-media{width:280px;flex-shrink:0;display:flex;align-items:center;justify-content:center}
+.about-photo{width:240px;height:240px;border-radius:999px;object-fit:cover;box-shadow:0 10px 30px rgba(108,30,255,0.08)}
+
+.about-list{margin-left:1rem}
+.lead{color:var(--muted);margin-bottom:0.6rem}
+
+.social-row{display:flex;gap:0.8rem;margin-top:0.8rem}
+.social{display:inline-flex;align-items:center;gap:0.5rem;padding:0.35rem 0.6rem;background:linear-gradient(90deg,rgba(108,30,255,0.06),rgba(139,84,255,0.03));border-radius:8px;text-decoration:none;color:inherit;font-size:0.95rem}
+
+.contact-updated .contact-inner{display:flex;gap:1rem;align-items:flex-start}
+.contact-form-col{flex:1}
+.contact-info-col{width:360px;flex-shrink:0;display:flex;flex-direction:column;gap:0.8rem}
+.map-placeholder img{width:100%;border-radius:10px;box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;margin-top:0.6rem}
+.contact-grid input, .contact-grid textarea{padding:0.7rem;border-radius:8px;border:1px solid rgba(0,0,0,0.06);width:100%}
+.contact-actions{grid-column:1/3;display:flex;justify-content:flex-start;margin-top:0.4rem}
+.contact-handles{margin-top:0.8rem;display:grid;grid-template-columns:1fr 1fr;gap:0.4rem}
+.handle{background:linear-gradient(90deg,rgba(108,30,255,0.03),rgba(139,84,255,0.02));padding:0.6rem;border-radius:8px}
+@media(max-width:900px){
+  .about-updated .about-inner, .contact-updated .contact-inner{flex-direction:column}
+  .contact-info-col{width:100%}
+  .contact-grid{grid-template-columns:1fr}
+}
